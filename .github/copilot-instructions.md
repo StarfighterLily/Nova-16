@@ -26,11 +26,11 @@
 ## Example MCP Tool Usage
 ```powershell
 # Assemble and run a program
-py -3.13 nova_assembler.py asm/test_add.asm
-py -3.13 nova.py test_add.bin --headless --cycles 10000
+py -3.15 nova_assembler.py asm/test_add.asm
+py -3.15 nova.py test_add.bin --headless --cycles 10000
 
 # Start MCP server for agent control
-py -3.13 nova_mcp_server.py
+py -3.15 nova_mcp_server.py
 ```
 
 ## File/Directory Conventions
@@ -58,22 +58,22 @@ NOVA-16 is a custom 16-bit CPU emulator with Princeton architecture (unified mem
 ### Assembly Development (Primary)
 ```powershell
 # Assemble .asm to .bin (creates .bin and optional .sym symbol table)
-py -3.13 ..\nova_assembler.py program.asm
+py -3.15 ..\nova_assembler.py program.asm
 
 # Test headlessly (no GUI)
-py -3.13 ..\nova.py --headless program.bin --cycles 10000
+py -3.15 ..\nova.py --headless program.bin --cycles 10000
 
 # Run with GUI
-py -3.13 ..\nova.py program.bin
+py -3.15 ..\nova.py program.bin
 
 # Disassemble binary for inspection
-py -3.13 ..\nova_disassembler.py program.bin
+py -3.15 ..\nova_disassembler.py program.bin
 ```
 
 ### MCP Server (LLM Integration)
 ```powershell
 # Start MCP server (enables Claude/AI agent control)
-py -3.13 .\nova_mcp_server.py
+py -3.15 .\nova_mcp_server.py
 
 # Server provides 40+ tools for assembly, debugging, graphics, memory, sound
 # Tools can be used via MCP clients (VS Code Copilot, Claude, etc.)
@@ -83,24 +83,24 @@ py -3.13 .\nova_mcp_server.py
 ```powershell
 # Compile NoBASIC to Nova-16 assembly
 cd NoBASIC
-py -3.13 nobasic_compiler.py program.nb --output program.asm
+py -3.15 nobasic_compiler.py program.nb --output program.asm
 
 # Then assemble normally
 cd ..
-py -3.13 .\nova_assembler.py NoBASIC/program.asm
+py -3.15 .\nova_assembler.py NoBASIC/program.asm
 ```
 
 ### Debugging & Analysis
 ```powershell
 # Interactive debugger (step, breakpoints, inspect)
-py -3.13 nova_debugger.py program.bin
+py -3.15 nova_debugger.py program.bin
 
 # Graphics system analysis (detailed output on rendering)
-py -3.13 ..\nova_graphics_monitor.py program.bin --cycles 1000 --export debug_output
+py -3.15 ..\nova_graphics_monitor.py program.bin --cycles 1000 --export debug_output
 
 # Profiling (CPU, memory, performance)
-py -3.13 ..\nova_profiler.py program.bin
-py -3.13 ..\nova_memory_profiler.py program.bin
+py -3.15 ..\nova_profiler.py program.bin
+py -3.15 ..\nova_memory_profiler.py program.bin
 ```
 
 ### Testing
@@ -268,7 +268,7 @@ print(f"Flags: Z={proc.flags[7]}, C={proc.flags[6]}, S={proc.flags[1]}, O={proc.
 ```
 
 ## Dependencies & Environment
-- **py -3.13** with numpy, pygame. Invoke with `py -3.13` to access correct version.
+- **py -3.15** with numpy, pygame. Invoke with `py -3.15` to access correct version.
 - **Windows PowerShell** for all commands
 - **Windows 10** development platform
 - **MCP package** (optional): `pip install mcp` for LLM integration

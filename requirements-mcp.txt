@@ -1,9 +1,4 @@
-"""
-Nova-16 MCP Server requirements
-Install with: pip install -r requirements-mcp.txt
-"""
-
 mcp>=0.1.0
-numpy>=1.21.0
-pygame>=2.0.0
+numpy>=2.3.0
+pygame-ce>=2.5.8  # drop-in replacement (import pygame); upstream pygame has no Python 3.14+ wheels
 Pillow>=9.0.0

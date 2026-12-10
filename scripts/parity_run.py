@@ -2,7 +2,7 @@
 the state that the Star port's tests/run_bin.exe prints.
 
 Usage:
-    py -3.13 scripts/parity_run.py <program.bin> [max_cycles]
+    py -3.15 scripts/parity_run.py <program.bin> [max_cycles]
 
 Kept in `scripts/` (not part of the shipped emulator) so the same evidence
 line can be compared byte-for-byte against run_bin.exe output when bringing

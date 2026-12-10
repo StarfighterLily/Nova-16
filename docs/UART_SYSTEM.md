@@ -129,8 +129,8 @@ Use these for remote consoles, host tools, or file transfer protocols over UART.
 CLI support:
 
 ```powershell
-py -3.13 nova.py --uart-bridge tcp --uart-tcp-role server --uart-host 127.0.0.1 --uart-port 2323
-py -3.13 nova.py --uart-bridge tcp --uart-tcp-role client --uart-host 127.0.0.1 --uart-port 2323
+py -3.15 nova.py --uart-bridge tcp --uart-tcp-role server --uart-host 127.0.0.1 --uart-port 2323
+py -3.15 nova.py --uart-bridge tcp --uart-tcp-role client --uart-host 127.0.0.1 --uart-port 2323
 ```
 
 ## Assembly Usage
@@ -163,8 +163,8 @@ This test sets:
 ## Build and Run the Integration Test
 
 ```powershell
-py -3.13 nova_assembler.py asm/uart_integration_test.asm
-py -3.13 nova.py --headless asm/uart_integration_test.bin --cycles 500
+py -3.15 nova_assembler.py asm/uart_integration_test.asm
+py -3.15 nova.py --headless asm/uart_integration_test.bin --cycles 500
 ```
 
 Expected success marker in output:

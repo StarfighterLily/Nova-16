@@ -27,15 +27,15 @@ The full scheduler's tables must end below `KHEAP_START` (`0x5000`);
 
 ```powershell
 # Default build (writes build/kernel.asm/.bin/.org/.sym)
-py -3.13 astrid/astrid_compiler.py astrid/NovaDOS/src/kernel/kernel.ast -o astrid/NovaDOS/build/kernel.asm --memory-layout bank-safe
-py -3.13 nova_assembler.py astrid/NovaDOS/build/kernel.asm
+py -3.15 astrid/astrid_compiler.py astrid/NovaDOS/src/kernel/kernel.ast -o astrid/NovaDOS/build/kernel.asm --memory-layout bank-safe
+py -3.15 nova_assembler.py astrid/NovaDOS/build/kernel.asm
 
 # Diskless build
-py -3.13 astrid/astrid_compiler.py astrid/NovaDOS/src/kernel/kernel.ast -o astrid/NovaDOS/build/diskless.asm --memory-layout bank-safe -DNOVADOS_ENABLE_NDF=0
+py -3.15 astrid/astrid_compiler.py astrid/NovaDOS/src/kernel/kernel.ast -o astrid/NovaDOS/build/diskless.asm --memory-layout bank-safe -DNOVADOS_ENABLE_NDF=0
 
 # Run headless / run the test suite
-py -3.13 nova_main.py --headless astrid/NovaDOS/build/kernel.bin --cycles 200000
-py -3.13 -m pytest astrid/NovaDOS/tests tests/astrid/test_ndf_probe.py -q
+py -3.15 nova_main.py --headless astrid/NovaDOS/build/kernel.bin --cycles 200000
+py -3.15 -m pytest astrid/NovaDOS/tests tests/astrid/test_ndf_probe.py -q
 ```
 
 Build sequentially: compile, then assemble. A stale `.bin` next to a new

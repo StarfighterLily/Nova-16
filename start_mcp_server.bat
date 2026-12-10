@@ -13,18 +13,18 @@ REM Check if Python is installed
 python --version >nul 2>&1
 if %errorlevel% neq 0 (
     echo Error: Python is not installed or not in PATH
-    echo Please install Python 3.8+ from python.org
+    echo Please install Python 3.15 from python.org
     pause
     exit /b 1
 )
 
 echo Checking dependencies...
-py -3.13 -m pip list | find "mcp" >nul
+py -3.15 -m pip list | find "mcp" >nul
 if %errorlevel% neq 0 (
     echo.
     echo MCP package not found. Installing dependencies...
     echo.
-    py -3.13 -m pip install -r requirements-mcp.txt
+    py -3.15 -m pip install -r requirements-mcp.txt
     if %errorlevel% neq 0 (
         echo Error: Failed to install dependencies
         pause
@@ -47,7 +47,7 @@ echo.
 echo Press Ctrl+C to stop the server.
 echo.
 
-py -3.13 nova_mcp_server.py
+py -3.15 nova_mcp_server.py
 
 if %errorlevel% neq 0 (
     echo.

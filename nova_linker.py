@@ -5,9 +5,9 @@ Nova-16 Linker CLI.
 Combines relocatable .nobj objects into a single executable .nex.
 
 Usage:
-    py -3.13 nova_linker.py -o out.nex main.nobj lib.nobj [more.nobj ...]
-    py -3.13 nova_linker.py -o out.nex --entry START main.nobj lib.nobj
-    py -3.13 nova_linker.py -o out.nex --origin 0x2000 main.nobj lib.nobj
+    py -3.15 nova_linker.py -o out.nex main.nobj lib.nobj [more.nobj ...]
+    py -3.15 nova_linker.py -o out.nex --entry START main.nobj lib.nobj
+    py -3.15 nova_linker.py -o out.nex --origin 0x2000 main.nobj lib.nobj
 """
 
 import argparse

@@ -67,10 +67,10 @@ still load, but the loader **prefers NOMF automatically** (detected by the
 
 ```bash
 # Assemble: produces program.nex (primary) plus legacy program.bin/.org/.sym
-py -3.13 nova_assembler.py asm/program.asm
+py -3.15 nova_assembler.py asm/program.asm
 
 # Run — loads the .nex (explicit entry point, integrity-checked) or the .bin
-py -3.13 nova_main.py --headless asm/program.nex --cycles 10000
+py -3.15 nova_main.py --headless asm/program.nex --cycles 10000
 ```
 
 NOMF benefits: no orphaned sidecars (segments, entry, symbols travel
@@ -87,15 +87,14 @@ Astrid is a C-like language designed for allowing access to the underlying syste
 ## Installation
 
 ### Requirements
-- Python 3.8 or higher
+- Python 3.15 (tested with 3.15.2)
 - NumPy
-- Pygame
-- PyAudio
+- pygame-ce (Community Edition of Pygame; imported as `pygame`)
 
 ### Install Dependencies
 
 ```bash
-pip install numpy pygame pyaudio
+py -3.15 -m pip install -r requirements-mcp.txt -r requirements-test.txt
 ```
 
 ## Usage
